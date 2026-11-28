@@ -1,0 +1,13 @@
+{
+  "reflection": [
+    {
+      "type": "com.guicedee.activitymaster.imagemaster.ImageService",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}
