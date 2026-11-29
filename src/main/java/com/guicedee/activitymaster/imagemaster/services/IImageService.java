@@ -12,7 +12,7 @@ import java.util.UUID;
  *
  * <p>Images are stored, secured and retrieved as ActivityMaster <em>resource items</em> so they
  * inherit the full warehouse security matrix (default / scope-restricted), ActiveFlag lifecycle and
- * token propagation. Retrieval is exposed reactively through GuicedEE/Vert.x web
+ * token propagation. Retrieval is exposed reactively through Guiced/Vert.x web
  * ({@code ImageRestService}) with content-type detection, dimension-bounded scaling and
  * cache-friendly responses.</p>
  *

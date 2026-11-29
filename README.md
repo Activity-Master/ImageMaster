@@ -1,6 +1,6 @@
 # Image Master
 
-ActivityMaster module that stores, secures and serves images as **resource items** through GuicedEE/Vert.x web.
+ActivityMaster module that stores, secures and serves images as **resource items** through Guiced/Vert.x web.
 
 Images inherit the full warehouse security matrix (default / scope-restricted), ActiveFlag lifecycle
 and token propagation. Retrieval supports on-the-fly width/height bounded scaling for optimum payloads.
