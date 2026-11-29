@@ -22,23 +22,21 @@ import static com.guicedee.activitymaster.imagemaster.services.IImageService.Ima
  * </ul>
  */
 @Log4j2
-public class ImageEventConsumers
-{
-	@Inject
-	private IImageService<?> imageService;
+public class ImageEventConsumers {
+    @Inject
+    private IImageService<?> imageService;
 
-	/**
-	 * Stores image bytes as a secured resource item, replying with the created id.
-	 */
-	@VertxEventDefinition(value = "image.store", options = @VertxEventOptions(worker = true))
-	public String store(Message<byte[]> message)
-	{
-		byte[] data = message.body();
-		return SessionUtils.<UUID>withActivityMaster(applicationEnterpriseName, ImageSystemName, tuple -> {
-			return imageService.storeImage(tuple.getItem1(), "image", data, tuple.getItem3(), tuple.getItem4());
-		}).map(id -> id.toString())
-				.await().indefinitely();
-	}
+    /**
+     * Stores image bytes as a secured resource item, replying with the created id.
+     */
+    @VertxEventDefinition(value = "image.store", options = @VertxEventOptions(worker = true))
+    public String store(Message<byte[]> message) {
+        byte[] data = message.body();
+        return SessionUtils.<UUID>withActivityMaster(applicationEnterpriseName, ImageSystemName, tuple -> {
+                    return imageService.storeImage(tuple.getItem1(), "image", data, tuple.getItem3(), tuple.getItem4());
+                })
+                .map(id -> id.toString())
+                .await()
+                .indefinitely();
+    }
 }
-
-

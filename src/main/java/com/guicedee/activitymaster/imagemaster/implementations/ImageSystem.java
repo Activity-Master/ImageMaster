@@ -19,46 +19,39 @@ import org.hibernate.reactive.mutiny.Mutiny;
  */
 @Log4j2
 @Singleton
-public class ImageSystem
-		extends MasterDefaultSystem<ImageSystem>
-		implements IMasterSystem<ImageSystem>
-{
-	@Inject
-	private Provider<ISystemsService<?>> systemsService;
+public class ImageSystem extends MasterDefaultSystem<ImageSystem> implements IMasterSystem<ImageSystem> {
+    @Inject
+    private Provider<ISystemsService<?>> systemsService;
 
-	@Override
-	public Uni<ISystems<?, ?>> registerSystem(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise)
-	{
-		log.info("Registering Image System for enterprise: '{}'", enterprise.getName());
-		return systemsService.get()
-				.create(session, enterprise, getSystemName(), getSystemDescription())
-				.chain(system -> getSystem(session, enterprise)
-						.chain(sys -> systemsService.get().registerNewSystem(session, enterprise, sys))
-						.chain(() -> Uni.createFrom().item(system)));
-	}
+    @Override
+    public Uni<ISystems<?, ?>> registerSystem(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise) {
+        log.info("Registering Image System for enterprise: '{}'", enterprise.getName());
+        return systemsService
+                .get()
+                .create(session, enterprise, getSystemName(), getSystemDescription())
+                .chain(system -> getSystem(session, enterprise)
+                        .chain(sys -> systemsService.get().registerNewSystem(session, enterprise, sys))
+                        .chain(() -> Uni.createFrom().item(system)));
+    }
 
-	/** Stateless variant — the image type taxonomy is provisioned by ImageSystemInstall. */
-	@Override
-	public Uni<Void> createDefaults(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise)
-	{
-		return Uni.createFrom().voidItem();
-	}
+    /** Stateless variant — the image type taxonomy is provisioned by ImageSystemInstall. */
+    @Override
+    public Uni<Void> createDefaults(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise) {
+        return Uni.createFrom().voidItem();
+    }
 
-	@Override
-	public int totalTasks()
-	{
-		return 0;
-	}
+    @Override
+    public int totalTasks() {
+        return 0;
+    }
 
-	@Override
-	public String getSystemName()
-	{
-		return IImageService.ImageSystemName;
-	}
+    @Override
+    public String getSystemName() {
+        return IImageService.ImageSystemName;
+    }
 
-	@Override
-	public String getSystemDescription()
-	{
-		return "The system for storing, securing and retrieving images";
-	}
+    @Override
+    public String getSystemDescription() {
+        return "The system for storing, securing and retrieving images";
+    }
 }

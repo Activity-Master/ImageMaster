@@ -2,4 +2,3 @@
 package com.guicedee.activitymaster.imagemaster.rest;
 
 import com.guicedee.vertx.spi.Verticle;
-

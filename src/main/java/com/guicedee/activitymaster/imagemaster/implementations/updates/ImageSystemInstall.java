@@ -19,26 +19,34 @@ import static com.guicedee.client.IGuiceContext.get;
  */
 @SortedUpdate(sortOrder = 1100, taskCount = 1)
 @Log4j2
-public class ImageSystemInstall implements ISystemUpdate
-{
-	/** Taxonomy and the install receipt share the caller's stateless transaction. */
-	@Override
-	public Uni<Boolean> update(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise)
-	{
-		log.info("Starting image system installation");
-		ImageSystem imageSystem = get(ImageSystem.class);
-		return imageSystem.hasSystemInstalled(session, enterprise)
-			.chain(installed -> installed
-				? IActivityMasterService.getISystem(session, IImageService.ImageSystemName, enterprise)
-				: imageSystem.registerSystem(session, enterprise))
-			.chain(system -> IActivityMasterService.getISystemToken(session, IImageService.ImageSystemName, enterprise)
-				.chain(token -> {
-					logProgress("Image Master", "Creating Image resource item type");
-					IResourceItemService<?> resources = get(IResourceItemService.class);
-					return resources.createType(session, IImageService.ImageResourceType,
-						"Binary image stored and served by the Image Master", system, token).replaceWith(Boolean.TRUE);
-				})).onFailure().invoke(e -> log.error("Error during image system installation: {}", e.getMessage(), e))
-		  .onItem().invoke(() -> log.info("Image system installation completed successfully"));
-	}
+public class ImageSystemInstall implements ISystemUpdate {
+    /** Taxonomy and the install receipt share the caller's stateless transaction. */
+    @Override
+    public Uni<Boolean> update(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise) {
+        log.info("Starting image system installation");
+        ImageSystem imageSystem = get(ImageSystem.class);
+        return imageSystem
+                .hasSystemInstalled(session, enterprise)
+                .chain(installed -> installed
+                        ? IActivityMasterService.getISystem(session, IImageService.ImageSystemName, enterprise)
+                        : imageSystem.registerSystem(session, enterprise))
+                .chain(system -> IActivityMasterService.getISystemToken(
+                                session, IImageService.ImageSystemName, enterprise)
+                        .chain(token -> {
+                            logProgress("Image Master", "Creating Image resource item type");
+                            IResourceItemService<?> resources = get(IResourceItemService.class);
+                            return resources
+                                    .createType(
+                                            session,
+                                            IImageService.ImageResourceType,
+                                            "Binary image stored and served by the Image Master",
+                                            system,
+                                            token)
+                                    .replaceWith(Boolean.TRUE);
+                        }))
+                .onFailure()
+                .invoke(e -> log.error("Error during image system installation: {}", e.getMessage(), e))
+                .onItem()
+                .invoke(() -> log.info("Image system installation completed successfully"));
+    }
 }
-
