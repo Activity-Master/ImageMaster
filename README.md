@@ -33,3 +33,8 @@ Base path: `{enterprise}/image` — secured via `SessionUtils.withActivityMaster
 `IImageService` — `toBufferedImage` / `toBytes` / `optimize` (Scalr ULTRA_QUALITY), plus
 `storeImage` / `getImage` / `getOptimizedImage` backed by `IResourceItemService` with security tokens.
 
+
+The Linux headless PNG native check resizes an in-memory 64-by-32 image to
+16-by-8 with `ImageService.optimize` and reads the output through the same
+service. The native metadata in `headless-png` registers the Java 2D JNI calls
+used by this path on GraalVM 25. The executable fixture lives in ActivityMasterNative.
